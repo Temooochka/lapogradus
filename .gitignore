@@ -8,3 +8,7 @@ video/frames/
 video/build/
 *.wav
 latest_silero_models.yml
+
+# скриншоты с аккаунтами — только в досье, не в публичном репозитории
+dossier/screenshots/colab/
+dossier/screenshots/github/
