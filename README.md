@@ -65,8 +65,11 @@ data/processed/                      результаты ноутбука
 img/                                 графики ноутбука
 brand/                               айдентика: знак, логотипы, палитра, шрифты, постер, JSON-промпт
 references/                          референсы с лицензиями и их анализ
-docs/                                концепция, модель и данные, тестирование, журнал промптов
-presentation/ video/ podcast/        презентация для инвесторов, ролик, подкаст
+docs/                                концепция, модель и данные, тестирование, журнал промптов, три решения
+presentation/                        презентация для инвесторов (.pptx и .pdf) и скрипт сборки
+video/                               рекламный ролик 25 с: сцена, озвучка, звук, сборка
+podcast/                             подкаст 1,5 минуты: сценарий, сборка, обложка
+music/                               задание для Suno (жанр, текст, две версии стиля)
 ```
 
 ## Данные и модель
@@ -86,11 +89,14 @@ presentation/ video/ podcast/        презентация для инвест�
 ## Технологии
 
 HTML, CSS, vanilla JS, Canvas 2D, Leaflet 1.9 · Python: pandas, numpy, matplotlib, scipy · айдентика и ролик собраны кодом
-(SVG, HTML/CSS, headless Chrome, ffmpeg); озвучка — локальная Silero TTS.
+(SVG, HTML/CSS, headless Chrome, ffmpeg); озвучка — локальная Silero TTS; презентация — pptxgenjs (нативные слайды).
 
 ## См. также
 
 - [`docs/01_concept_and_research.md`](docs/01_concept_and_research.md) — концепция, аудитория, конкуренты, бизнес-модель
 - [`docs/02_model_and_data.md`](docs/02_model_and_data.md) — модель, данные, результаты анализов
 - [`docs/testing.md`](docs/testing.md) — протокол тестирования и найденные ошибки
+- [`docs/prompts_log.md`](docs/prompts_log.md) — какие промпты отправлялись ИИ и что получилось
+- [`docs/decisions.md`](docs/decisions.md) — решение вопреки ИИ, ошибка ИИ, улучшение после тестирования
+- [`video/script.md`](video/script.md), [`presentation/README.md`](presentation/README.md), [`podcast/script.md`](podcast/script.md) — сценарии и состав материалов
 - [`brand/brand-guide.md`](brand/brand-guide.md) — фирменный стиль и задание «JSON-промпт»

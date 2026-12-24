@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>ЛапоГрадус — рекламный ролик, сцена</title>
+<style>
+/* Рекламный ролик «ЛапоГрадус» (25 с). Каждый кадр — чистая функция времени t: scene.html?t=12.333 */
+@font-face { font-family: "Unbounded"; src: url("../../brand/fonts/Unbounded.ttf"); font-weight: 200 900; }
+@font-face { font-family: "Onest"; src: url("../../brand/fonts/Onest.ttf"); font-weight: 100 900; }
+:root { --asphalt:#141A26; --concrete:#2A3140; --cream:#FFF6EA; --sand:#F2E6D4; --cool:#2F80ED; --comfort:#27C281; --caution:#FFB020; --danger:#FF4D4D; }
+html, body { margin: 0; background: #000; }
+#stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--asphalt); color: var(--cream); font-family: "Onest", Helvetica, sans-serif; }
+#stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .22; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+.scene { position: absolute; inset: 0; opacity: 0; }
+.a { position: absolute; }
+.glow { position: absolute; width: 1300px; height: 1300px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,176,32,.22), rgba(255,176,32,.07) 45%, rgba(255,176,32,0) 72%); }
+.disp { font-family: "Unbounded", "Onest", sans-serif; font-weight: 900; letter-spacing: -.035em; }
+.card { background: var(--cream); color: var(--asphalt); border-radius: 56px; box-shadow: 0 40px 80px rgba(0,0,0,.45); }
+.cap { position: absolute; left: 50%; bottom: 64px; transform: translateX(-50%); background: rgba(20,26,38,.78); border: 1px solid rgba(255,246,234,.14);
+  border-radius: 999px; padding: 16px 34px; font-size: 34px; font-weight: 600; white-space: nowrap; opacity: 0; }
+
+/* сцена A: прогноз */
+#sunA { position: absolute; left: 118px; top: 104px; width: 150px; height: 150px; }
+#phoneHours { display: flex; gap: 26px; font-size: 30px; font-weight: 600; color: #5b6373; }
+#phoneHours b { display: block; font-family: "Unbounded"; font-weight: 700; color: var(--asphalt); font-size: 34px; margin-top: 4px; }
+#heart { position: absolute; font-size: 64px; color: var(--danger); }
+
+/* сцена B: под лапами */
+#pawB { position: absolute; left: 250px; top: 250px; width: 620px; height: 620px; filter: drop-shadow(0 40px 60px rgba(0,0,0,.45)); }
+#scaleB { position: absolute; left: 1430px; top: 220px; height: 640px; display: flex; gap: 26px; align-items: stretch; }
+#scaleB .bar { width: 44px; border-radius: 22px; background: linear-gradient(to top, #2F80ED 0%, #2F80ED 37.5%, #27C281 37.5%, #27C281 60%, #FFB020 60%, #FFB020 72.5%, #FF4D4D 72.5%, #FF4D4D 100%); }
+#scaleB .mark { position: absolute; right: -26px; width: 80px; height: 14px; border-radius: 7px; background: var(--cream); box-shadow: 0 0 0 6px rgba(20,26,38,.55); transform: translateY(-50%); }
+#numB { position: absolute; left: 1020px; top: 330px; width: 340px; text-align: right; font-size: 150px; line-height: 1; }
+#airB { position: absolute; left: 880px; top: 738px; width: 460px; text-align: right; font-size: 30px; font-weight: 600; opacity: .75; }
+
+/* сцена C: продукт */
+#appC { position: absolute; left: 160px; top: 200px; width: 1600px; height: 690px; background: var(--concrete); border-radius: 56px; box-shadow: 0 40px 90px rgba(0,0,0,.5); }
+#chipC { display: inline-block; background: var(--danger); color: var(--asphalt); font-weight: 700; font-size: 30px; padding: 10px 22px; border-radius: 999px; }
+#bars { position: absolute; left: 660px; top: 110px; width: 880px; height: 400px; display: flex; align-items: flex-end; gap: 14px; border-bottom: 2px solid rgba(255,246,234,.25); }
+#bars i { flex: 1; display: block; border-radius: 10px 10px 4px 4px; transform-origin: 50% 100%; }
+#riskBand { position: absolute; left: 660px; top: 110px; height: 400px; background: rgba(255,77,77,.12); border-left: 2px dashed rgba(255,77,77,.6); border-right: 2px dashed rgba(255,77,77,.6); border-radius: 8px; }
+#win1, #win2, #riskLabel { position: absolute; font-weight: 700; font-size: 24px; padding: 8px 18px; border-radius: 999px; }
+.tagC { display: inline-block; background: var(--asphalt); border: 1px solid rgba(255,246,234,.2); color: var(--cream); border-radius: 999px; padding: 10px 20px; font-weight: 600; font-size: 26px; margin-right: 10px; }
+.pill { display: inline-block; background: var(--cream); color: var(--asphalt); border-radius: 999px; padding: 22px 40px; font-family: "Unbounded"; font-weight: 700; font-size: 44px; }
+</style></head>
+<body>
+<div id="stage">
+
+  <!-- A. Прогноз погоды: +25°, собака радуется -->
+  <div class="scene" id="sA">
+    <div class="a glow" id="glowA" style="right:-420px; top:-520px"></div>
+    <div class="a card" id="phone" style="left:380px; top:230px; width:560px; height:600px; padding:54px 60px">
+      <div style="font-size:32px; font-weight:600; color:#5b6373">Москва · 9:41</div>
+      <svg id="sunA" viewBox="0 0 100 100"><g id="rays" stroke="#FFB020" stroke-width="6" stroke-linecap="round"></g><circle cx="50" cy="50" r="22" fill="#FFB020"/></svg>
+      <div class="disp" id="degA" style="font-size:170px; line-height:.95; color:#2F80ED; margin-top:230px">+25°</div>
+      <div style="font-size:38px; font-weight:700; margin-top:10px">Ясно, безветренно</div>
+      <div id="phoneHours" style="margin-top:36px"><span>11:00<b>+24°</b></span><span>14:00<b>+25°</b></span><span>17:00<b>+24°</b></span></div>
+    </div>
+    <svg class="a" id="dogA" viewBox="0 0 200 140" style="left:1080px; top:470px; width:620px; height:434px">
+      <g fill="#FFF6EA">
+        <path id="tail" d="M168 54 C188 42, 194 26, 186 12" stroke="#FFF6EA" stroke-width="10" stroke-linecap="round" fill="none"/>
+        <rect x="48" y="48" width="126" height="50" rx="25"/><circle cx="44" cy="46" r="25"/><rect x="8" y="42" width="38" height="22" rx="11"/>
+        <path d="M56 24 Q72 14 72 50 Q62 46 54 42 Z"/>
+        <rect x="60" y="88" width="17" height="48" rx="8.5" transform="rotate(14 68 88)"/><rect x="92" y="90" width="17" height="48" rx="8.5"/>
+        <rect x="122" y="90" width="17" height="48" rx="8.5" transform="rotate(-10 130 90)"/><rect x="150" y="88" width="17" height="46" rx="8.5" transform="rotate(-20 158 88)"/>
+      </g>
+    </svg>
+    <div class="a" id="heart" style="left:1190px; top:520px">♥</div>
+    <div class="a disp" id="headA" style="left:380px; top:104px; font-size:64px">В прогнозе <span style="color:#2F80ED">+25°</span></div>
+    <div class="cap" id="capA1">В прогнозе +25° — идеальная погода для прогулки</div>
+  </div>
+
+  <!-- B. Асфальт под лапами: +52° -->
+  <div class="scene" id="sB">
+    <div class="a glow" style="left:-460px; top:-520px"></div>
+    <svg id="pawB" viewBox="0 0 100 100">
+      <ellipse id="toe1" cx="23" cy="47" rx="8.4" ry="10.2" transform="rotate(-24 23 47)" fill="#FFF6EA"/>
+      <ellipse id="toe2" cx="37.5" cy="31.5" rx="8.4" ry="10.4" transform="rotate(-8 37.5 31.5)" fill="#FFF6EA"/>
+      <ellipse id="toe3" cx="62.5" cy="31.5" rx="8.4" ry="10.4" transform="rotate(8 62.5 31.5)" fill="#FFF6EA"/>
+      <ellipse id="toe4" cx="77" cy="47" rx="8.4" ry="10.2" transform="rotate(24 77 47)" fill="#FFF6EA"/>
+      <circle cx="42" cy="62" r="13" fill="#FFF6EA"/><circle cx="58" cy="62" r="13" fill="#FFF6EA"/><circle cx="50" cy="66.5" r="14" fill="#FFF6EA"/>
+    </svg>
+    <div class="a" id="bang" style="left:860px; top:300px; font-family:'Unbounded'; font-weight:900; font-size:150px; color:#FF4D4D">!</div>
+    <div class="a" id="scaleB"><div class="bar"></div><div class="mark" id="markB"></div></div>
+    <div class="a disp" id="numB">+25°</div>
+    <div class="a" id="airB">воздух +25°<br><span style="font-size:26px; opacity:.8">так показывает прогноз</span></div>
+    <div class="a disp" id="headB" style="left:250px; top:104px; font-size:60px">На <span style="color:#FFB020">27°</span> горячее воздуха</div>
+    <div class="cap" id="capB1">Но асфальт под лапами — +52°</div>
+    <div class="cap" id="capB2">на 27 градусов горячее воздуха</div>
+  </div>
+
+  <!-- C. ЛапоГрадус: индекс и окно для прогулки -->
+  <div class="scene" id="sC">
+    <div id="appC">
+      <div style="position:absolute; left:70px; top:56px; font-size:26px; font-weight:700; letter-spacing:.1em; color:#FFB020">СЕЙЧАС ПОД ЛАПАМИ · МОСКВА</div>
+      <div class="disp" id="numC" style="position:absolute; left:66px; top:100px; font-size:190px; line-height:1; color:#FF4D4D">+52°</div>
+      <div style="position:absolute; left:74px; top:322px"><span id="chipC">Опасно</span></div>
+      <div style="position:absolute; left:70px; top:410px; font-size:32px; line-height:1.35; width:540px">По асфальту не гулять.<br>Зато есть безопасные окна:</div>
+      <div class="a" id="win1" style="left:70px; top:540px; background:#27C281; color:#141A26">до 11:00 · прогулка</div>
+      <div class="a" id="win2" style="left:400px; top:540px; background:#27C281; color:#141A26">после 19:00 · прогулка</div>
+      <div id="riskBand"></div><div id="bars"></div>
+      <div class="a" id="riskLabel" style="left:0; top:58px; background:#FF4D4D; color:#141A26">лучше переждать</div>
+      <div class="a" id="profC" style="position:absolute; left:760px; top:548px; white-space:nowrap"><span class="tagC">Малая собака</span><span class="tagC">Короткая морда</span><span class="tagC">Щенок</span></div>
+      <div class="a" id="profC2" style="position:absolute; left:760px; top:604px; font-size:28px; font-weight:600; color:#FFB020">пороги сдвинуты на −8° — под вашу собаку</div>
+    </div>
+    <div class="cap" id="capC1">ЛапоГрадус считает температуру под лапами</div>
+    <div class="cap" id="capC2">и показывает безопасное окно для прогулки — под вашу собаку</div>
+  </div>
+
+  <!-- D. Призыв -->
+  <div class="scene" id="sD">
+    <div class="a glow" style="left:50%; top:-620px; margin-left:-650px"></div>
+    <svg id="logoD" viewBox="0 0 100 100" style="position:absolute; left:565px; top:250px; width:160px; height:160px">
+      <rect width="100" height="100" rx="24" fill="#2A3140"/>
+      <ellipse cx="23" cy="47" rx="8.4" ry="10.2" transform="rotate(-24 23 47)" fill="#2F80ED"/><ellipse cx="37.5" cy="31.5" rx="8.4" ry="10.4" transform="rotate(-8 37.5 31.5)" fill="#27C281"/>
+      <ellipse cx="62.5" cy="31.5" rx="8.4" ry="10.4" transform="rotate(8 62.5 31.5)" fill="#FFB020"/><ellipse cx="77" cy="47" rx="8.4" ry="10.2" transform="rotate(24 77 47)" fill="#FF4D4D"/>
+      <circle cx="42" cy="62" r="13" fill="#FFF6EA"/><circle cx="58" cy="62" r="13" fill="#FFF6EA"/><circle cx="50" cy="66.5" r="14" fill="#FFF6EA"/>
+    </svg>
+    <div class="a disp" id="wordD" style="left:765px; top:290px; font-size:76px; letter-spacing:-.025em">Лапо<span style="color:#FFB020; font-weight:500">Градус</span></div>
+    <div class="a disp" id="headD" style="left:0; width:1920px; top:490px; text-align:center; font-size:104px; line-height:1.05">Проверь <span style="color:#FFB020">градус</span><br>перед прогулкой</div>
+    <div class="a" id="subD" style="left:0; width:1920px; top:790px; text-align:center; font-size:38px; font-weight:600; opacity:0">Бесплатно · без установки · 8 городов России</div>
+    <div class="a" id="ctaD" style="left:0; width:1920px; top:870px; text-align:center; opacity:0"><span class="pill" id="urlD">lapogradus.app</span></div>
+    <div class="a" id="barD" style="left:460px; top:982px; width:1000px; height:14px; border-radius:7px; background:linear-gradient(90deg,#2F80ED 0%,#27C281 34%,#FFB020 67%,#FF4D4D 100%); transform:scaleX(0)"></div>
+  </div>
+</div>
+
+<script>
+// ---------- время и помощники ----------
+const q = new URLSearchParams(location.search);
+const T = parseFloat(q.get("t") || "0");
+const SITE = q.get("url") || "lapogradus.app";
+document.getElementById("urlD").textContent = SITE.replace(/^https?:\/\//, "").replace(/\/$/, "");
+const cl = x => Math.max(0, Math.min(1, x));
+const lin = (t0, t1) => cl((T - t0) / (t1 - t0));
+const eo = x => 1 - Math.pow(1 - x, 3);
+const ei = x => x * x * x;
+const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const back = x => { const c = 1.70158; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const $ = id => document.getElementById(id);
+const st = (id, css) => Object.assign($(id).style, css);
+const lerp = (a, b, x) => a + (b - a) * x;
+const mix = (a, b, x) => "rgb(" + a.map((v, i) => Math.round(lerp(v, b[i], x))).join(",") + ")";
+const COOL = [47, 128, 237], CAUT = [255, 176, 32], DANG = [255, 77, 77];
+const heat = x => x < .55 ? mix(COOL, CAUT, x / .55) : mix(CAUT, DANG, (x - .55) / .45);
+const show = (id, v) => { $(id).style.opacity = v; };
+
+// субтитры: [начало, конец, id]
+const CAPS = [[0.45, 4.35, "capA1"], [4.95, 7.95, "capB1"], [8.0, 10.9, "capB2"], [11.45, 14.4, "capC1"], [14.45, 17.9, "capC2"]];
+CAPS.forEach(([a, b, id]) => show(id, Math.min(lin(a, a + .25), 1 - lin(b - .2, b))));
+
+// лучи солнца
+{ let s = ""; for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; s += `<line x1="${50 + Math.cos(a) * 32}" y1="${50 + Math.sin(a) * 32}" x2="${50 + Math.cos(a) * 44}" y2="${50 + Math.sin(a) * 44}"/>`; } $("rays").innerHTML = s; }
+
+// ---------- сцена A: 0 – 4.6 ----------
+{
+  const enter = eo(lin(0, .7)), exit = ei(lin(4.1, 4.6));
+  st("sA", { opacity: enter * (1 - exit), transform: `translateY(${-60 * exit}px)` });
+  st("phone", { transform: `translateY(${80 * (1 - eo(lin(0, .9)))}px) rotate(${lerp(-4, 0, eo(lin(0, 1.1)))}deg) scale(${lerp(.92, 1, eo(lin(0, .9)))})` });
+  $("rays").setAttribute("transform", `rotate(${T * 40} 50 50)`);
+  const bob = Math.sin(T * 2 * Math.PI * 1.6) * 7;
+  st("dogA", { transform: `translateY(${bob + 40 * (1 - eo(lin(.3, 1.1)))}px)` });
+  $("tail").setAttribute("transform", `rotate(${Math.sin(T * 2 * Math.PI * 2.4) * 16} 168 54)`);
+  const hp = ((T - 1.1) % 1.3 + 1.3) % 1.3;                     // сердечко раз в 1,3 с
+  const hs = T < 1.1 ? 0 : Math.sin(Math.min(1, hp / .7) * Math.PI);
+  st("heart", { opacity: T < 1.1 ? 0 : Math.sin(Math.min(1, hp / .9) * Math.PI), transform: `translateY(${-70 * (hp / 1.3)}px) scale(${.6 + .6 * hs})` });
+  st("headA", { opacity: lin(.5, 1), transform: `translateY(${24 * (1 - eo(lin(.5, 1.1)))}px)` });
+}
+
+// ---------- сцена B: 4.6 – 11.2 ----------
+{
+  const enter = eo(lin(4.6, 5.2)), exit = ei(lin(10.7, 11.2));
+  st("sB", { opacity: enter * (1 - exit), transform: `translateX(${-80 * exit}px)` });
+  const pop = back(lin(4.7, 5.4));
+  // «вздрагивание» лапы, когда стало горячо
+  const fl = lin(8.9, 9.8), flinch = fl > 0 && fl < 1 ? Math.sin(fl * Math.PI * 3) * (1 - fl) * 18 : 0;
+  st("pawB", { transform: `scale(${.7 + .3 * pop}) rotate(${-flinch}deg) translateY(${-26 * Math.sin(Math.min(1, fl * 1.4) * Math.PI)}px)` });
+  const t0 = 5.8, dx = .55;
+  [["toe1", COOL], ["toe2", [39, 194, 129]], ["toe3", CAUT], ["toe4", DANG]].forEach(([id, c], i) => {
+    const p = lin(t0 + i * dx, t0 + i * dx + .35);
+    if (p > 0) { $(id).setAttribute("fill", mix([255, 246, 234], c, eo(p))); const s = 1 + .14 * Math.sin(p * Math.PI); $(id).style.transformOrigin = "50% 50%"; $(id).style.transform = `scale(${s})`; }
+  });
+  // шкала и счётчик: 25 → 52
+  const r = eio(lin(6.0, 7.6)), val = Math.round(25 + 27 * r);   // «+52°» ровно на словах «плюс пятьдесят два»
+  const y = lerp(86, 22, r);                                     // 22 % сверху = +52°, 86 % = +25° (шкала 20–60 °C)
+  st("markB", { top: y + "%", opacity: lin(5.2, 5.6) });
+  $("numB").textContent = "+" + val + "°"; $("numB").style.color = heat(r); $("numB").style.opacity = lin(5.2, 5.7);
+  st("airB", { opacity: .85 * lin(5.6, 6.1) });
+  st("headB", { opacity: lin(7.8, 8.3), transform: `translateY(${20 * (1 - eo(lin(7.8, 8.4)))}px)` });
+  st("bang", { opacity: lin(8.95, 9.15) * (1 - lin(9.6, 9.9)), transform: `scale(${back(lin(8.95, 9.35))})` });
+}
+
+// ---------- сцена C: 11.2 – 18.4 ----------
+{
+  const enter = eo(lin(11.2, 11.9)), exit = ei(lin(17.9, 18.4));
+  st("sC", { opacity: enter * (1 - exit), transform: `scale(${lerp(.94, 1, enter) + .04 * exit}px)`.replace("px)", ")") });
+  st("appC", { transform: `translateY(${60 * (1 - enter)}px)` });
+  // 20 столбиков (04–23 ч): нагрев по колоколу, максимум в 14 ч
+  const HOURS = 20, PEAK = 10, bars = [];
+  for (let i = 0; i < HOURS; i++) {
+    const el = document.createElement("i"); $("bars").appendChild(el); bars.push(el);
+    const bell = Math.exp(-Math.pow((i - PEAK) / 4.6, 2)), temp = 21 + 31 * bell, lv = temp < 35 ? "#2F80ED" : temp < 44 ? "#27C281" : temp < 49 ? "#FFB020" : "#FF4D4D";
+    el.style.background = lv; el.style.height = (8 + 380 * bell) + "px";
+    const g = eo(lin(11.9 + i * .045, 12.5 + i * .045)); el.style.transform = `scaleY(${Math.max(0, g)})`;
+  }
+  const slot = 880 / HOURS, b0 = (12 - 4) * slot, b1 = (20 - 4) * slot;     // опасно с 12:00 до 20:00
+  const rb = eo(lin(13.2, 13.8));
+  st("riskBand", { left: (660 + b0) + "px", width: ((b1 - b0) * rb) + "px", opacity: rb });
+  st("riskLabel", { left: (660 + b0 + ((b1 - b0) * rb) / 2 - 120) + "px", opacity: lin(13.6, 13.9) });
+  [["win1", 13.9], ["win2", 14.3]].forEach(([id, t]) => st(id, { opacity: lin(t, t + .3), transform: `translateY(${18 * (1 - eo(lin(t, t + .4)))}px)` }));
+  [...$("profC").children].forEach((el, i) => { const t = 15.2 + i * .4; el.style.opacity = lin(t, t + .3); el.style.transform = `scale(${back(lin(t, t + .45))})`; });
+  st("profC2", { opacity: lin(16.4, 16.8) });
+}
+
+// ---------- сцена D: 18.4 – 25 ----------
+{
+  const enter = lin(18.4, 18.9);
+  st("sD", { opacity: enter });
+  st("logoD", { transform: `scale(${back(lin(18.45, 19.0))}) rotate(${-12 * (1 - eo(lin(18.45, 19.0)))}deg)`, transformOrigin: "50% 50%" });
+  st("wordD", { opacity: lin(18.75, 19.2), transform: `translateX(${40 * (1 - eo(lin(18.75, 19.3)))}px)` });
+  st("headD", { opacity: lin(19.0, 19.5), transform: `translateY(${30 * (1 - eo(lin(19.0, 19.6)))}px)` });
+  st("subD", { opacity: .9 * lin(20.0, 20.5) });
+  st("ctaD", { opacity: lin(20.6, 21.0), transform: `scale(${back(lin(20.6, 21.1))})` });
+  st("barD", { transform: `scaleX(${eo(lin(21.0, 22.2))})`, transformOrigin: "0 50%" });
+}
+</script>
+</body></html>
