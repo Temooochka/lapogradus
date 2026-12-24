@@ -12,3 +12,11 @@ latest_silero_models.yml
 # скриншоты с аккаунтами — только в досье, не в публичном репозитории
 dossier/screenshots/colab/
 dossier/screenshots/github/
+dossier/screenshots/suno/
+dossier/screenshots/napkin/
+dossier/screenshots/disk/
+# временные файлы сборки досье (уменьшенные картинки)
+dossier/.build/
+# само досье и его PDF — только в папке на Диске: внутри скриншоты аккаунтов
+dossier/*.docx
+dossier/*.pdf

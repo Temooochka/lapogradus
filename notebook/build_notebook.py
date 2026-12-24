@@ -159,7 +159,7 @@ def prepare(df):
 
 msk = prepare(msk)
 print(f"k = {K:.5f} °C на Вт/м²")
-# проверка на реальном ясном дне: 15 июля 2025 (логгер показывал пик радиации 687 Вт/м²)
+# проверка на ясном дне из реанализа: 15 июля 2025 (пик радиации 687 Вт/м²)
 day = msk[(msk.date == "2025-07-15") & (msk.hour.between(8, 20))][["time", "temperature_2m", "shortwave_radiation", "wind_speed_10m", "t_asphalt", "level"]]
 day.assign(time=day.time.dt.hour.rename("час")).round({"t_asphalt": 1}).head(13)
 """),

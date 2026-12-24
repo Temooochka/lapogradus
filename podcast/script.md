@@ -58,7 +58,7 @@ python podcast/make_podcast.py .            # выпуск -> podcast/build/podc
 podcast/build_podcast.sh                    # MP3 -> podcast/lapogradus_podcast.mp3
 ```
 
-Если появится джингл из Suno (задание 7), он заменяет синтезированную тему: `python podcast/make_podcast.py . --jingle suno_jingle.wav`.
+Если появится джингл из Suno (пункт 8 экзамена), он заменяет синтезированную тему: `python podcast/make_podcast.py . --jingle suno_jingle.wav`.
 
 Проверка: длительность 1:31,6 (задано 1–2 минуты); интегральная громкость −18,9 LUFS, пики −1,8 dBTP (`ffmpeg -af ebur128`).
 

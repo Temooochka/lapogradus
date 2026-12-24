@@ -60,7 +60,7 @@ FFMPEG=/path/to/ffmpeg video/assemble.sh /tmp/lg_vid_frames
 
 Адрес сайта на финальной плашке передаётся параметром (`URL_EXTRA="&url=https://…"`) — при смене хостинга ролик пересобирается без правки сцены.
 В этой сборке на плашке `temooochka.github.io/lapogradus` (перезаписаны кадры с 618-го — с 20,6 с, когда появляется адрес).
-Если есть джингл из Suno (задание 7), он встаёт вместо синтезированной подложки: `python video/make_audio.py . --jingle suno_jingle.wav`.
+Если есть джингл из Suno (пункт 8 экзамена), он встаёт вместо синтезированной подложки: `python video/make_audio.py . --jingle suno_jingle.wav`.
 
 ## 6. Проверка
 
