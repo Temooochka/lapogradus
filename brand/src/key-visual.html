@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><link rel="stylesheet" href="brand.css">
+<style>
+  /* Ключевая сцена бренда: собрана кодом из brand/json-prompt.json
+     (R1 — тёмный фон и шкала тепловизора, R2 — кремовая карточка и тёплые акценты только для опасности, R3 — форма лапы). */
+  .page { width: 1600px; height: 1600px; position: relative; overflow: hidden; }
+  .page > * { position: absolute; }
+  .sun { left: -260px; top: -320px; width: 1100px; height: 1100px; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(255,176,32,.20), rgba(255,176,32,.07) 45%, rgba(255,176,32,0) 72%); }
+  .top { left: 96px; top: 84px; display: flex; align-items: center; gap: 18px; }
+  .top img { width: 64px; height: 64px; }
+  .top .word { font-family: "Unbounded"; font-weight: 900; font-size: 34px; letter-spacing: -.02em; }
+  .top .word b { font-weight: 500; color: #FFB020; }
+  .head { left: 96px; top: 236px; font-family: "Unbounded"; font-weight: 900; font-size: 96px; line-height: 1.02; letter-spacing: -.035em; }
+  .head span { color: #FFB020; }
+  .paw { left: 420px; top: 470px; width: 900px; height: 900px; filter: drop-shadow(0 40px 60px rgba(0,0,0,.45)); }
+  .scale { right: 108px; top: 270px; height: 1060px; display: flex; align-items: stretch; gap: 22px; }
+  .scale .labs { position: relative; width: 230px; font-weight: 700; font-size: 26px; text-align: right; }
+  .scale .labs i { position: absolute; right: 0; transform: translateY(-50%); font-style: normal; white-space: nowrap; opacity: .85; }
+  .scale .labs i.hot { font-family: "Unbounded"; font-weight: 900; font-size: 64px; color: #FF4D4D; opacity: 1; right: -10px; }
+  .scale .bar { width: 40px; border-radius: 20px;
+    background: linear-gradient(to top, #2F80ED 0%, #2F80ED 37.5%, #27C281 37.5%, #27C281 60%, #FFB020 60%, #FFB020 72.5%, #FF4D4D 72.5%, #FF4D4D 100%); }
+  .scale .mark { position: absolute; right: -22px; width: 84px; height: 12px; border-radius: 6px; background: #FFF6EA; transform: translateY(-50%); box-shadow: 0 0 0 6px rgba(20,26,38,.55); }
+  .card { left: 96px; top: 1150px; width: 560px; background: #FFF6EA; color: #141A26; border-radius: 34px; padding: 34px 38px 32px; }
+  .card .t { font-family: "Unbounded"; font-weight: 700; font-size: 30px; letter-spacing: -.01em; }
+  .card .d { font-size: 25px; line-height: 1.38; margin-top: 14px; font-weight: 500; }
+  .card .s { display: flex; gap: 10px; margin-top: 20px; }
+  .card .s i { display: block; height: 18px; border-radius: 9px; flex: 1; }
+  .dog { left: 770px; top: 1330px; width: 200px; height: 140px; opacity: .62; }
+  .foot { left: 96px; right: 96px; bottom: 70px; display: flex; justify-content: space-between; font-size: 22px; font-weight: 600; opacity: .6; }
+</style></head>
+<body><div class="page grain">
+  <div class="sun"></div>
+  <div class="top"><img src="../../assets/logo-mark.svg"><div class="word">Лапо<b>Градус</b></div></div>
+
+  <div class="head">Проверь <span>градус</span><br>перед прогулкой</div>
+
+  <!-- R3: лапа из четырёх овалов и подушечки; R1: пальцы раскрашены по спектру нагрева -->
+  <svg class="paw" viewBox="0 0 100 100" aria-label="Лапа, раскрашенная по термошкале">
+    <ellipse cx="23" cy="47" rx="8.4" ry="10.2" transform="rotate(-24 23 47)" fill="#2F80ED"/>
+    <ellipse cx="37.5" cy="31.5" rx="8.4" ry="10.4" transform="rotate(-8 37.5 31.5)" fill="#27C281"/>
+    <ellipse cx="62.5" cy="31.5" rx="8.4" ry="10.4" transform="rotate(8 62.5 31.5)" fill="#FFB020"/>
+    <ellipse cx="77" cy="47" rx="8.4" ry="10.2" transform="rotate(24 77 47)" fill="#FF4D4D"/>
+    <circle cx="42" cy="62" r="13" fill="#FFF6EA"/><circle cx="58" cy="62" r="13" fill="#FFF6EA"/><circle cx="50" cy="66.5" r="14" fill="#FFF6EA"/>
+  </svg>
+
+  <!-- R1: вертикальная шкала тепловизора -->
+  <div class="scale">
+    <div class="labs">
+      <i class="hot" style="top:27.5%">+49°</i>
+      <i style="top:60%">44°</i>
+      <i style="top:87.5%">35°</i>
+    </div>
+    <div class="bar"></div>
+    <div class="mark" style="top:27.5%"></div>
+  </div>
+
+  <!-- R2: кремовая карточка с коротким советом; тёплые цвета — только у опасной зоны -->
+  <div class="card">
+    <div class="t">Асфальт горячее воздуха</div>
+    <div class="d">В солнечный день покрытие обжигает лапы, хотя в прогнозе умеренные градусы. Проверьте градус — и выберите безопасное окно.</div>
+    <div class="s"><i style="background:#2F80ED"></i><i style="background:#27C281"></i><i style="background:#FFB020"></i><i style="background:#FF4D4D"></i></div>
+  </div>
+
+  <svg class="dog" viewBox="0 0 200 140" aria-label="Силуэт собаки">
+    <g fill="#FFF6EA">
+      <path d="M168 54 C188 42, 194 26, 186 12" stroke="#FFF6EA" stroke-width="10" stroke-linecap="round" fill="none"/>
+      <rect x="48" y="48" width="126" height="50" rx="25"/>
+      <circle cx="44" cy="46" r="25"/>
+      <rect x="8" y="42" width="38" height="22" rx="11"/>
+      <path d="M56 24 Q72 14 72 50 Q62 46 54 42 Z"/>
+      <rect x="60" y="88" width="17" height="48" rx="8.5" transform="rotate(14 68 88)"/>
+      <rect x="92" y="90" width="17" height="48" rx="8.5"/>
+      <rect x="122" y="90" width="17" height="48" rx="8.5" transform="rotate(-10 130 90)"/>
+      <rect x="150" y="88" width="17" height="46" rx="8.5" transform="rotate(-20 158 88)"/>
+    </g>
+  </svg>
+
+  <div class="foot"><span>ЛапоГрадус · погода под лапами</span><span>Бределев Артём Денисович · БА-27-2</span></div>
+</div></body></html>

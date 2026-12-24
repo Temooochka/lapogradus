@@ -1,0 +1,113 @@
+{
+  "R1": {
+    "file": "R1_cat_thermogram.jpg",
+    "size": [
+      640,
+      480
+    ],
+    "palette": [
+      {
+        "hex": "#021F69",
+        "share": 0.522
+      },
+      {
+        "hex": "#0A76AB",
+        "share": 0.155
+      },
+      {
+        "hex": "#BFC213",
+        "share": 0.127
+      },
+      {
+        "hex": "#50A258",
+        "share": 0.116
+      },
+      {
+        "hex": "#EB6F3E",
+        "share": 0.056
+      },
+      {
+        "hex": "#E0B2B1",
+        "share": 0.024
+      }
+    ],
+    "mean_lightness": 0.573,
+    "mean_saturation": 0.894,
+    "warm_hue_share": 0.135,
+    "edge_density": 0.106
+  },
+  "R2": {
+    "file": "R2_nws_heat_safety.jpg",
+    "size": [
+      600,
+      350
+    ],
+    "palette": [
+      {
+        "hex": "#D76F2B",
+        "share": 0.242
+      },
+      {
+        "hex": "#F6EFE4",
+        "share": 0.23
+      },
+      {
+        "hex": "#EBCA24",
+        "share": 0.2
+      },
+      {
+        "hex": "#CD2C26",
+        "share": 0.132
+      },
+      {
+        "hex": "#AFAF84",
+        "share": 0.125
+      },
+      {
+        "hex": "#334F4D",
+        "share": 0.071
+      }
+    ],
+    "mean_lightness": 0.84,
+    "mean_saturation": 0.571,
+    "warm_hue_share": 0.882,
+    "edge_density": 0.173
+  },
+  "R3": {
+    "file": "R3_material_pets.png",
+    "size": [
+      512,
+      512
+    ],
+    "palette": [
+      {
+        "hex": "#FFFFFF",
+        "share": 0.626
+      },
+      {
+        "hex": "#000000",
+        "share": 0.347
+      },
+      {
+        "hex": "#626262",
+        "share": 0.008
+      },
+      {
+        "hex": "#252525",
+        "share": 0.007
+      },
+      {
+        "hex": "#D2D2D2",
+        "share": 0.007
+      },
+      {
+        "hex": "#9D9D9D",
+        "share": 0.006
+      }
+    ],
+    "mean_lightness": 0.639,
+    "mean_saturation": 0.0,
+    "warm_hue_share": 0.0,
+    "edge_density": 0.022
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "source": "ERA5 (Open-Meteo Historical Weather API), модель ЛапоГрадус v1",
+  "city": "Москва",
+  "period": "1996–2025",
+  "k": 0.03105,
+  "hypothesis": {
+    "H1_share_of_summer_days_ge44": 13.6,
+    "H1_share_of_summer_days_ge49": 2.6,
+    "H2_share_inside_12_17": 95.1,
+    "H3_slope_hours_per_year": 1.33,
+    "H3_pearson_r": 0.22,
+    "H3_p_value": 0.239
+  },
+  "reagent_days_per_season_avg": 69,
+  "monthly_windows": {
+    "4": {
+      "month": "апрель",
+      "risk_from": null,
+      "risk_to": null,
+      "peak_share": 0.0
+    },
+    "5": {
+      "month": "май",
+      "risk_from": 13,
+      "risk_to": 16,
+      "peak_share": 3.5
+    },
+    "6": {
+      "month": "июнь",
+      "risk_from": 11,
+      "risk_to": 18,
+      "peak_share": 10.7
+    },
+    "7": {
+      "month": "июль",
+      "risk_from": 11,
+      "risk_to": 18,
+      "peak_share": 19.0
+    },
+    "8": {
+      "month": "август",
+      "risk_from": 12,
+      "risk_to": 17,
+      "peak_share": 6.6
+    },
+    "9": {
+      "month": "сентябрь",
+      "risk_from": null,
+      "risk_to": null,
+      "peak_share": 0.0
+    }
+  }
+}

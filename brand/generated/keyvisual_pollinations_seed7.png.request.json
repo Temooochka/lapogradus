@@ -1,0 +1,9 @@
+{
+  "url_without_prompt": "https://image.pollinations.ai/prompt/<json-prompt.txt>",
+  "model": "flux",
+  "width": 1024,
+  "height": 1024,
+  "seed": 7,
+  "enhance": false,
+  "fetched": "2026-12-24 15:56:51 MSK"
+}

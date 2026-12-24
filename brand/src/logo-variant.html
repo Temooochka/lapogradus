@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><link rel="stylesheet" href="brand.css">
+<style>
+  /* Варианты логотипа. Параметры в URL: ?theme=light|dark (фон), &mono=1 (монохром).
+     light = для тёмного фона (знак цветной, надпись кремовая), dark = для светлого фона. */
+  body { display: grid; place-items: center; min-height: 100vh; }
+  body.light { background: #141A26; } body.dark { background: #FFF6EA; }
+  .lg { display: flex; align-items: center; gap: 26px; padding: 40px 56px; }
+  .lg img { width: 128px; height: 128px; display: block; }
+  .lg .word { font-family: "Unbounded"; font-weight: 900; font-size: 76px; letter-spacing: -.025em; line-height: 1; color: #FFF6EA; white-space: nowrap; }
+  .lg .word b { font-weight: 500; color: #FFB020; }
+  body.dark .lg .word { color: #141A26; }
+  body.mono .lg .word, body.mono .lg .word b { color: #FFF6EA !important; font-weight: 900; }
+  body.dark.mono .lg .word, body.dark.mono .lg .word b { color: #141A26 !important; }
+</style></head>
+<body>
+<div class="lg"><img src="../../assets/logo-mark.svg" alt=""><div class="word">Лапо<b>Градус</b></div></div>
+<script>
+  const q = new URLSearchParams(location.search);
+  document.body.classList.add(q.get("theme") === "dark" ? "dark" : "light");
+  if (q.get("mono") === "1") {
+    document.body.classList.add("mono");
+    // монохромный знак — отдельный файл без плашки (плашка «растворилась» бы вместе с лапой)
+    document.querySelector(".lg img").src = q.get("theme") === "dark" ? "../../assets/logo-mark-mono-dark.svg" : "../../assets/logo-mark-mono-light.svg";
+  }
+  if (q.get("mark") === "1") { document.querySelector(".word").style.display = "none"; document.querySelector(".lg").style.padding = "0"; }
+</script>
+</body></html>

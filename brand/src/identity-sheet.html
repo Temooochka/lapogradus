@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><link rel="stylesheet" href="brand.css">
+<style>
+  .page { width: 1600px; height: 2950px; padding: 72px 88px; }
+  .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 56px; }
+  .kicker { font-size: 22px; font-weight: 600; color: #FFB020; letter-spacing: .06em; text-transform: uppercase; }
+  h2 { font-family: "Unbounded"; font-weight: 700; font-size: 40px; margin: 0 0 28px; letter-spacing: -.02em; }
+  h2 span { color: #FFB020; font-weight: 500; margin-right: 14px; }
+  .row { display: grid; gap: 28px; }
+  .card { background: var(--concrete); border-radius: 32px; padding: 36px; position: relative; overflow: hidden; }
+  .card.light { background: var(--cream); color: var(--asphalt); }
+  .small { font-size: 20px; font-weight: 500; opacity: .72; }
+  /* логотип */
+  .l-grid { display: grid; grid-template-columns: 1.1fr 1.6fr 1fr; gap: 28px; }
+  .lock-h { display: flex; align-items: center; gap: 22px; }
+  .lock-h img { width: 120px; }
+  .lock-h .w { font-family: "Unbounded"; font-weight: 900; font-size: 58px; letter-spacing: -.03em; line-height: 1; }
+  .lock-v { text-align: center; }
+  .lock-v img { width: 150px; display: block; margin: 0 auto 18px; }
+  .lock-v .w { font-family: "Unbounded"; font-weight: 900; font-size: 40px; letter-spacing: -.02em; line-height: 1.05; }
+  .lock-v .t { font-size: 20px; font-weight: 600; margin-top: 10px; color: var(--comfort); }
+  .mono img { filter: grayscale(1) brightness(4); }
+  /* палитра */
+  .pal { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+  .sw { border-radius: 24px; padding: 26px; height: 210px; display: flex; flex-direction: column; justify-content: flex-end; color: var(--cream); }
+  .sw b { font-family: "Unbounded"; font-weight: 700; font-size: 24px; }
+  .sw .hex { font-size: 22px; font-weight: 600; opacity: .9; margin-top: 6px; }
+  .sw .role { font-size: 18px; margin-top: 8px; line-height: 1.3; opacity: .9; }
+  /* типографика */
+  .type { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .spec .aa { font-size: 190px; line-height: 1; }
+  .spec .abc { font-size: 24px; margin-top: 18px; line-height: 1.35; }
+  .spec.u .aa, .spec.u .abc { font-family: "Unbounded"; font-weight: 700; }
+  .spec.o .aa, .spec.o .abc { font-weight: 500; }
+  .hier div { margin-top: 20px; }
+  .h1 { font-family: "Unbounded"; font-weight: 900; font-size: 64px; letter-spacing: -.02em; line-height: 1.05; }
+  .h3 { font-family: "Unbounded"; font-weight: 700; font-size: 30px; line-height: 1.2; }
+  .p { font-size: 24px; line-height: 1.4; max-width: 620px; }
+  /* элементы */
+  .el { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .lv { display: flex; align-items: center; gap: 18px; margin: 14px 0; }
+  .lv .lab { width: 190px; font-weight: 700; font-size: 22px; }
+  .lv .num { font-family: "Unbounded"; font-weight: 700; font-size: 26px; width: 150px; }
+  .bar-wrap { margin: 54px 10px 34px; }
+  .ticks { display: flex; justify-content: space-between; font-size: 19px; font-weight: 600; opacity: .75; margin-top: 22px; }
+  .index-card { background: var(--cream); color: var(--asphalt); border-radius: 36px; padding: 40px 44px; }
+  .index-card .big { font-family: "Unbounded"; font-weight: 900; font-size: 170px; line-height: .95; letter-spacing: -.04em; }
+  .index-card .lbl { font-size: 28px; font-weight: 700; margin-top: 6px; }
+  .index-card .adv { font-size: 22px; margin-top: 16px; max-width: 520px; line-height: 1.35; }
+  .foot { display: flex; justify-content: space-between; margin-top: 44px; font-size: 20px; font-weight: 600; opacity: .7; }
+</style></head>
+<body><div class="page grain">
+  <div class="top">
+    <div class="logo"><img src="../../assets/logo-mark.svg"><div class="word">Лапо<b>Градус</b></div></div>
+    <div class="kicker">Фирменный стиль · v1.0</div>
+  </div>
+
+  <div class="row" style="grid-template-columns: 1fr; margin-bottom:28px">
+    <div class="card"><h2><span>01</span>Логотип</h2>
+      <div class="l-grid">
+        <div class="lock-v"><img src="../../assets/logo-mark.svg"><div class="w">Лапо<b style="color:#FFB020;font-weight:900">Градус</b></div><div class="t">Погода под лапами</div></div>
+        <div class="lock-h"><img src="../../assets/logo-mark.svg"><div class="w">Лапо<b style="color:#FFB020;font-weight:900">Градус</b></div></div>
+        <div class="card light lock-v" style="padding:26px"><img src="../../assets/logo-mark.svg" style="width:110px"><div class="w" style="font-family:'Unbounded';font-weight:900;font-size:26px;line-height:1.1;color:#141A26">Знак на светлом</div></div>
+      </div>
+      <div class="small" style="margin-top:26px; max-width:1200px">Знак — лапа, четыре подушечки которой раскрашены по термошкале (синий → зелёный → янтарь → коралл). Сколько подушечек «горит», таков риск для лап.</div>
+    </div>
+  </div>
+
+  <div class="row" style="margin-bottom:28px">
+    <div class="card"><h2><span>02</span>Цвета</h2>
+      <div class="pal">
+        <div class="sw" style="background:#141A26;outline:2px solid #2A3140"><b>Асфальт</b><div class="hex">#141A26</div><div class="role">фон и текст</div></div>
+        <div class="sw" style="background:#2A3140"><b>Бетон</b><div class="hex">#2A3140</div><div class="role">карточки на тёмном</div></div>
+        <div class="sw" style="background:#FFF6EA;color:#141A26"><b>Подушечка</b><div class="hex">#FFF6EA</div><div class="role">светлый фон</div></div>
+        <div class="sw" style="background:#F2E6D4;color:#141A26"><b>Песок</b><div class="hex">#F2E6D4</div><div class="role">тёплый нейтральный</div></div>
+        <div class="sw" style="background:#2F80ED"><b>Прохладно</b><div class="hex">#2F80ED</div><div class="role">термошкала 1</div></div>
+        <div class="sw" style="background:#27C281;color:#141A26"><b>Комфортно</b><div class="hex">#27C281</div><div class="role">термошкала 2</div></div>
+        <div class="sw" style="background:#FFB020;color:#141A26"><b>Осторожно</b><div class="hex">#FFB020</div><div class="role">термошкала 3</div></div>
+        <div class="sw" style="background:#FF4D4D"><b>Опасно</b><div class="hex">#FF4D4D</div><div class="role">термошкала 4</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row" style="margin-bottom:28px">
+    <div class="card"><h2><span>03</span>Типографика</h2>
+      <div class="type">
+        <div class="spec u"><div class="aa">Аа</div><div style="font-weight:700;font-size:22px">Unbounded · заголовки и цифры</div><div class="abc">АБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ<br>1234567890 +52° «ЛапоГрадус»</div></div>
+        <div class="spec o"><div class="aa">Аа</div><div style="font-weight:700;font-size:22px">Onest · текст</div><div class="abc">абвгдежзийклмнопрстуфхцчшщъыьэюя<br>Погода под лапами: безопасное окно для прогулки — до 11:00 и после 18:00.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row el">
+    <div class="card"><h2><span>04</span>Графические элементы</h2>
+      <div style="font-weight:700;font-size:22px;margin-bottom:4px">Лапошкала</div>
+      <div class="lv"><div class="lab">Прохладно</div><div class="paw-scale"><i class="on1"></i><i></i><i></i><i></i></div><div class="num" style="color:#2F80ED">&lt; 35°</div></div>
+      <div class="lv"><div class="lab">Тепло</div><div class="paw-scale"><i class="on1"></i><i class="on2"></i><i></i><i></i></div><div class="num" style="color:#27C281">35–44°</div></div>
+      <div class="lv"><div class="lab">Осторожно</div><div class="paw-scale"><i class="on1"></i><i class="on2"></i><i class="on3"></i><i></i></div><div class="num" style="color:#FFB020">44–49°</div></div>
+      <div class="lv"><div class="lab">Опасно</div><div class="paw-scale"><i class="on1"></i><i class="on2"></i><i class="on3"></i><i class="on4"></i></div><div class="num" style="color:#FF4D4D">≥ 49°</div></div>
+
+      <div style="font-weight:700;font-size:22px; margin-top:26px">Термополоса</div>
+      <div class="bar-wrap"><div class="thermal-bar"><div class="marker" style="left:76%"></div></div>
+        <div class="ticks"><span>0°</span><span>35°</span><span>44°</span><span>49°</span><span>60°</span></div></div>
+
+      <div style="font-weight:700;font-size:22px; margin-top:20px">Суточная арка</div>
+      <svg viewBox="0 0 520 250" width="100%" style="display:block;margin-top:10px">
+        <defs><mask id="arc"><rect width="520" height="250" fill="black"/><path d="M40 230 A220 220 0 0 1 480 230" stroke="white" stroke-width="34" fill="none"/></mask></defs>
+        <g mask="url(#arc)">
+          <rect x="0" y="0" width="520" height="250" fill="#2F80ED"/>
+          <rect x="150" y="0" width="90" height="250" fill="#27C281"/>
+          <rect x="240" y="0" width="70" height="250" fill="#FFB020"/>
+          <rect x="310" y="0" width="80" height="250" fill="#FF4D4D"/>
+          <rect x="390" y="0" width="130" height="250" fill="#2F80ED"/>
+        </g>
+        <circle cx="260" cy="56" r="9" fill="#FFF6EA"/>
+        <text x="260" y="150" text-anchor="middle" fill="#FFF6EA" font-family="Unbounded" font-weight="900" font-size="58">+52°</text>
+        <text x="260" y="182" text-anchor="middle" fill="#FFF6EA" font-family="Onest" font-weight="600" font-size="20" opacity=".85">под лапами в 14:00</text>
+      </svg>
+    </div>
+
+    <div class="card"><h2><span>05</span>Индекс на карточке</h2>
+      <div class="index-card"><div class="big thermal-text">+52°</div><div class="lbl">Под лапами · 14:00</div><div class="adv">Асфальт горячее воздуха на 27°. Лучшее окно для прогулки — до 11:00 и после 19:00.</div>
+        <div class="thermal-bar" style="margin-top:30px"><div class="marker" style="left:84%"></div></div>
+        <div style="display:flex;gap:12px;align-items:center;margin-top:26px"><img src="../../assets/logo-mark.svg" style="width:56px"><div style="font-weight:600;font-size:20px">ЛапоГрадус · Погода под лапами</div></div>
+      </div>
+      <div class="small" style="margin-top:24px">Термополоса и лапошкала — обязательные элементы любого материала: в интерфейсе, на инфографике, в ролике и на слайдах.</div>
+    </div>
+  </div>
+  <div class="foot"><span>ЛапоГрадус · экзамен «Цифровой интеллект» · Бределев Артём Денисович, БА-27-2</span><span>Шрифты: Unbounded (NaN), Onest (D. Voloshin, A. Kudryavtsev) — OFL 1.1</span></div>
+</div></body></html>

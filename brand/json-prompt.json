@@ -1,0 +1,67 @@
+{
+  "meta": {
+    "product": "ЛапоГрадус",
+    "task": "ключевая визуальная сцена бренда (hero illustration) для постера, презентации и сайта",
+    "author": "Бределев Артём Денисович, БА-27-2",
+    "version": "v1 · 2026-12-24",
+    "references": {
+      "R1": "references/R1_cat_thermogram.jpg — тепловизионный снимок кота (Commons, CC BY-SA 4.0)",
+      "R2": "references/R2_nws_heat_safety.jpg — инфографика NOAA/NWS о жаре (public domain)",
+      "R3": "references/R3_material_pets.svg — значок «pets», Material Icons (Apache 2.0)"
+    }
+  },
+  "subject": {
+    "hero": "one large dog paw print lying on dark sunlit asphalt, top-down view, the paw fills most of the frame",
+    "metaphor": "each of the four toe pads shows how hot the surface is: left toes are cool (blue, green), right toes are hot (amber, red); the big central pad is warm cream",
+    "secondary": [
+      "a vertical temperature scale bar along the right edge, like on a thermal camera: blue at the bottom, green, amber, red at the top, with a small marker at +49°",
+      "one small rounded cream card in the lower-left corner with a short line of text «Проверь градус перед прогулкой»"
+    ]
+  },
+  "merge_from_references": {
+    "R1_thermal_camera": [
+      "dark cool navy background",
+      "heat spectrum mapped onto the subject: blue → green → yellow → red means cold → dangerous",
+      "vertical scale bar with a big temperature readout",
+      "high colour saturation on the subject"
+    ],
+    "R2_nws_infographic": [
+      "rounded cream cards with one short helpful sentence",
+      "warm yellow-orange-red reserved only for danger",
+      "flat friendly vector style with simple silhouettes",
+      "a tiny dog silhouette walking on the asphalt",
+      "calm, caring mood instead of alarm"
+    ],
+    "R3_material_pets_icon": [
+      "paw built from four round toes and one soft triangular pad",
+      "solid flat fills, no outlines"
+    ]
+  },
+  "style": {
+    "medium": "flat vector illustration with subtle paper grain",
+    "rendering": "clean geometric shapes, soft shadows, no outlines, no gradients on shapes except the temperature scale",
+    "mood": "caring, calm, modern, slightly playful",
+    "avoid": ["photorealism", "3D render", "cartoon dog face", "fire", "medical imagery", "panic", "neon glow"]
+  },
+  "color": {
+    "background": "#141A26 (Асфальт)",
+    "surface": "#2A3140 (Бетон)",
+    "light": "#FFF6EA (Подушечка)",
+    "thermal_scale": ["#2F80ED (Прохладно)", "#27C281 (Тепло)", "#FFB020 (Осторожно)", "#FF4D4D (Опасно)"],
+    "rule": "blue and green dominate; amber and red appear only on the two right toes, on the top of the scale bar and on the temperature number"
+  },
+  "typography": {
+    "headline_text": "Проверь градус перед прогулкой",
+    "font_style": "wide geometric rounded sans-serif with soft terminals (like Unbounded), lowercase friendly shapes",
+    "headline_color": "#FFF6EA on the dark asphalt, top-left",
+    "number_text": "+49°",
+    "number_color": "#FF4D4D, large, near the marker on the scale bar"
+  },
+  "composition": {
+    "aspect_ratio": "1:1",
+    "grid": "paw slightly right of centre; headline top-left; scale bar flush right; tip card lower-left",
+    "negative_space": "generous dark asphalt around the paw",
+    "texture": "fine asphalt grain and one soft sun highlight from the top-left"
+  },
+  "output": { "aspect_ratio": "1:1", "resolution": "1024x1024", "formats": ["png"] }
+}

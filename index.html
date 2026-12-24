@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ЛапоГрадус — погода под лапами</title>
+<meta name="description" content="ЛапоГрадус показывает температуру покрытия под лапами собаки и безопасное окно для прогулки. Бесплатно, без установки.">
+<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles/main.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+<header class="top"><div class="inner">
+  <a class="logo" href="#index"><img src="assets/logo-mark.svg" alt="ЛапоГрадус"><span>Лапо<b>Градус</b></span></a>
+  <nav>
+    <a href="#index">Индекс</a><a href="#dog">Профиль собаки</a><a href="#test">7-секундный тест</a>
+    <a href="#climate">Климат</a><a href="#grounds">Площадки</a>
+  </nav>
+  <div class="city">
+    <select id="city" aria-label="Город">
+      <option value="55.7522,37.6156" selected>Москва</option>
+      <option value="59.9311,30.3609">Санкт-Петербург</option>
+      <option value="43.5806,39.7147">Сочи</option>
+      <option value="45.0355,38.9753">Краснодар</option>
+      <option value="47.2232,39.7189">Ростов-на-Дону</option>
+      <option value="55.7961,49.1064">Казань</option>
+      <option value="56.8389,60.6057">Екатеринбург</option>
+      <option value="55.0084,82.9357">Новосибирск</option>
+    </select>
+    <button class="btn-ghost" id="geo" title="Определить моё местоположение">📍 Я здесь</button>
+  </div>
+</div></header>
+
+<main>
+  <section class="card hero" id="index">
+    <div>
+      <div class="kicker">Сейчас под лапами · <span id="place">Москва</span><span class="badge" id="modeBadge" hidden>демо-режим</span></div>
+      <div class="big" id="bigTemp"><span id="bigValue">—</span><span class="deg">°</span></div>
+      <div class="chip" id="levelChip">Загружаем прогноз…</div>
+      <p class="advice" id="advice">Секунду: считаем температуру покрытия по вашей собаке.</p>
+      <div class="facts">
+        <div>Воздух<b id="airNow">—</b></div>
+        <div>Ветер<b id="windNow">—</b></div>
+        <div><span id="peakLabel">Пик сегодня</span><b id="peakNow">—</b></div>
+        <div>Профиль<b id="shiftNow">базовый</b></div>
+      </div>
+      <div class="paw-scale" id="pawScale" aria-label="Лапошкала"><i></i><i></i><i></i><i></i></div>
+      <div class="demo" role="group" aria-label="Примеры для демонстрации">
+        <span>Пример:</span>
+        <button class="demo-btn" data-demo="summer">Жаркий день</button>
+        <button class="demo-btn" data-demo="winter">Снег и реагенты</button>
+        <button class="demo-btn on" data-demo="">Живой прогноз</button>
+      </div>
+    </div>
+    <div>
+      <canvas id="timeline" width="760" height="340" aria-label="Прогноз температуры под лапами на 24 часа"></canvas>
+      <div class="windows" id="windows"></div>
+    </div>
+  </section>
+
+  <section class="steps" aria-label="Как пользоваться">
+    <div class="step"><b>1</b><span><strong>Выберите город</strong> или разрешите геолокацию — индекс считается для вашей точки.</span></div>
+    <div class="step"><b>2</b><span><strong>Настройте профиль собаки</strong> — пороги лапошкалы сдвинутся под её размер, шерсть и возраст.</span></div>
+    <div class="step"><b>3</b><span><strong>Получите окно для прогулки</strong> и напоминание в календарь, а в жару сделайте 7-секундный тест.</span></div>
+  </section>
+
+  <section class="alert" id="winterAlert" hidden>
+    <div class="ico" id="alertIco">❄️</div>
+    <div><b id="alertTitle"></b><span id="alertText"></span></div>
+  </section>
+
+  <section class="card" id="dog">
+    <h2>Профиль собаки <small>Пороги лапошкалы сдвигаются под размер, шерсть, тип морды и возраст. Сохраняется в этом браузере.</small></h2>
+    <div class="grid2">
+      <div class="field"><label>Кличка</label><input type="text" id="dogName" placeholder="Например, Бублик" maxlength="20"></div>
+      <div class="field"><label>Размер</label>
+        <div class="seg" data-key="size"><button data-v="small">Малый (до 10 кг)</button><button data-v="medium" class="on">Средний</button><button data-v="large">Крупный</button></div></div>
+      <div class="field"><label>Шерсть</label>
+        <div class="seg" data-key="coat"><button data-v="double">Густая, двойная</button><button data-v="normal" class="on">Обычная</button><button data-v="short">Короткая</button></div></div>
+      <div class="field"><label>Морда</label>
+        <div class="seg" data-key="muzzle"><button data-v="normal" class="on">Обычная</button><button data-v="brachy">Короткая (мопс, бульдог, шарпей)</button></div></div>
+      <div class="field"><label>Возраст</label>
+        <div class="seg" data-key="age"><button data-v="puppy">Щенок до года</button><button data-v="adult" class="on">Взрослый</button><button data-v="senior">Старше 8 лет</button></div></div>
+      <div class="summary" id="dogSummary"></div>
+    </div>
+  </section>
+
+  <section class="card" id="test">
+    <div>
+      <h2>7-секундный тест <small>Приложите тыльную сторону ладони к асфальту и удерживайте кнопку, пока держите ладонь.</small></h2>
+      <p class="muted">Приём из ветеринарной практики (WSU): если рука не выдерживает семь секунд, лапам такая поверхность тем более не подходит.</p>
+      <div class="test-result" id="testResult">Готовы? Коснитесь асфальта.</div>
+    </div>
+    <div style="display:grid;place-items:center">
+      <div class="hold" id="hold"><span id="holdSec">7</span><small>удерживать</small></div>
+    </div>
+  </section>
+
+  <section class="card" id="reminders">
+    <h2>Напоминания об окнах <small>Выберите безопасное окно на графике — напомним. Можно выгрузить событие в календарь.</small></h2>
+    <div class="list" id="reminderList"><div class="empty">Пока нет напоминаний. Нажмите «Напомнить» рядом с зелёным окном на графике.</div></div>
+  </section>
+
+  <section class="card" id="climate">
+    <h2>Климатическая норма <small>Когда асфальт опасен в Москве по данным 1996–2025 гг.: доля часов с нагревом ≥ 44 °C (расчёт ЛапоГрадуса, Colab).</small></h2>
+    <canvas id="climateMap" width="900" height="330" aria-label="Карта риска по месяцам и часам"></canvas>
+    <p class="muted" id="climateNote" style="margin-top:12px"></p>
+    <h3 style="margin-top:22px">Где асфальт опаснее: 8 городов, 2016–2025</h3>
+    <canvas id="cityRank" width="900" height="300" aria-label="Сравнение городов"></canvas>
+  </section>
+
+  <section class="card" id="grounds">
+    <h2>Площадки для выгула рядом <small>756 площадок OpenStreetMap в Москве. Нажмите «Я здесь», чтобы отсортировать по расстоянию.</small></h2>
+    <div class="grounds">
+      <div id="map"></div>
+      <div class="glist" id="glist"></div>
+    </div>
+    <div class="legend"><span><i style="background:#27C281"></i>площадка для выгула</span><span><i style="background:#FFB020"></i>вы находитесь здесь</span><span>Карта © OpenStreetMap contributors</span></div>
+  </section>
+</main>
+
+<footer>
+  <span>ЛапоГрадус · погода под лапами · прототип к экзамену по курсу «Цифровой интеллект» · Бределев Артём Денисович, БА-27-2</span>
+  <span>Прогноз и реанализ: Open-Meteo (ERA5) · оценка температуры покрытия — модель ЛапоГрадуса v1, не измерение</span>
+</footer>
+
+<script src="scripts/model.js"></script>
+<script src="scripts/app.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer onload="window.LG_APP && window.LG_APP.initMap()"></script>
+</body>
+</html>
