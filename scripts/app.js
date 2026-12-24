@@ -62,33 +62,66 @@
   function setDemoButtons(kind) { document.querySelectorAll(".demo-btn").forEach((b) => b.classList.toggle("on", b.dataset.demo === kind)); }
 
   /* ---------- отрисовка ---------- */
+  const MONTHS = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
+  const hhmm = (t) => t.slice(11, 16);
+  const dateLabel = (t) => Number(t.slice(8, 10)) + " " + MONTHS[Number(t.slice(5, 7)) - 1];
+  function nextDate(d) { const t = new Date(d + "T00:00Z"); t.setUTCDate(t.getUTCDate() + 1); return t.toISOString().slice(0, 10); }
+  // «завтра» — это сутки после текущего часа; если их нет в загруженных данных, показываем сегодня
+  function tomorrowStart() { const next = nextDate(state.hours[state.nowIdx].time.slice(0, 10)); return state.hours.findIndex((h) => h.time.slice(0, 10) === next); }
+  const isTomorrow = () => state.day === "tomorrow" && state.hours.length > 0 && tomorrowStart() >= 0;
+  function viewStart() { return isTomorrow() ? tomorrowStart() : state.nowIdx; }
+  function setDay(day) {
+    state.day = day;
+    const on = isTomorrow();
+    document.querySelectorAll("#daySwitch button").forEach((b) => b.classList.toggle("on", on ? b.dataset.day === "tomorrow" : b.dataset.day === "today"));
+    if (state.hours.length) $("tlNote").textContent = on ? "прогноз на завтра" : (day === "tomorrow" ? "прогноз на завтра пока недоступен" : "ближайшие 24 часа");
+    state.hover = -1; render();
+  }
+  function tomorrowAdvice(day, shift, warmDay) {
+    if (!warmDay) { // холодный день: нагрева нет, важнее реагенты и мороз
+      if (day.some(reagHigh)) return "Возможны реагенты — ожидается снег при температуре около нуля. После прогулки вымойте лапы или наденьте ботинки.";
+      return "Тёплого покрытия не ждите. Гуляйте в привычное время, в мороз — короткими выходами.";
+    }
+    const risk = day.filter((h) => LG.levelOf(h.asph, shift).level >= 3);
+    if (!risk.length) return "Опасного нагрева не ожидается. Гуляйте в привычное время и проверьте асфальт 7-секундным тестом.";
+    const after = state.hours[Math.min(state.hours.length - 1, state.hours.indexOf(risk[risk.length - 1]) + 1)];
+    return "Асфальт будет опасен с " + hhmm(risk[0].time) + " до " + hhmm(after.time) + ". Планируйте прогулку на утро или вечер, днём — по траве и в тени.";
+  }
   function render() {
     if (!state.hours.length) return;
-    const H = state.hours.slice(state.nowIdx, state.nowIdx + 25), cur = H[0], shift = LG.profileShift(state.profile), L = LG.levelOf(cur.asph, shift);
+    const start = viewStart(), tomorrow = isTomorrow(), shift = LG.profileShift(state.profile);
+    const day = state.hours.filter((h) => h.time.slice(0, 10) === state.hours[start].time.slice(0, 10)), H = state.hours.slice(start, start + 25);
+    // главный час: «сейчас», а в режиме «завтра» — пик нагрева (в холодный день — самый холодный час)
+    const warmDay = Math.max(...day.map((h) => h.asph)) >= 15;
+    const ext = day.reduce((a, b) => ((warmDay ? b.asph > a.asph : b.asph < a.asph) ? b : a), day[0]), cur = tomorrow ? ext : H[0], L = LG.levelOf(cur.asph, shift);
     $("place").textContent = state.place;
+    $("kickerText").textContent = tomorrow ? "Завтра, " + dateLabel(cur.time) : "Сейчас под лапами";
     $("bigValue").textContent = fmt(cur.asph);
     $("bigTemp").className = "big l" + L.level;
     $("levelChip").className = "chip l" + L.level; $("levelChip").textContent = L.label;
-    const name = state.profile.name ? state.profile.name + ": " : "";
-    $("advice").textContent = name + (name ? L.advice[0].toLowerCase() + L.advice.slice(1) : L.advice);
+    const name = state.profile.name ? state.profile.name + ": " : "", text = tomorrow ? tomorrowAdvice(day, shift, warmDay) : L.advice;
+    $("advice").textContent = name + (name ? text[0].toLowerCase() + text.slice(1) : text);
+    $("airLabel").textContent = tomorrow ? "Воздух в пик" : "Воздух"; $("windLabel").textContent = tomorrow ? "Ветер в пик" : "Ветер";
     $("airNow").textContent = fmt(cur.air); $("windNow").textContent = Math.round(cur.wind) + " км/ч";
     $("shiftNow").textContent = shift === 0 ? "базовый" : (shift > 0 ? "+" : "") + shift + "°";
-    // в тёплый день показываем пик нагрева, в холодный — минимальную температуру (важнее для лап)
-    const today = state.hours.filter((h) => h.time.slice(0, 10) === cur.time.slice(0, 10));
-    const warmDay = Math.max(...today.map((h) => h.asph)) >= 15;
-    const ext = today.reduce((a, b) => ((warmDay ? b.asph > a.asph : b.asph < a.asph) ? b : a), today[0]);
-    $("peakLabel").textContent = warmDay ? "Пик сегодня" : "Мин. сегодня";
-    $("peakNow").textContent = fmt(ext.asph) + " · " + ext.time.slice(11, 16);
+    if (tomorrow) { // для планирования важен утренний час — можно ли гулять до работы
+      const morning = day.find((h) => hhmm(h.time) === "08:00");
+      $("peakLabel").textContent = "Утром в 08:00"; $("peakNow").textContent = morning ? fmt(morning.asph) : "—";
+    } else {
+      // в тёплый день показываем пик нагрева, в холодный — минимальную температуру (важнее для лап)
+      $("peakLabel").textContent = warmDay ? "Пик сегодня" : "Мин. сегодня";
+      $("peakNow").textContent = fmt(ext.asph) + " · " + hhmm(ext.time);
+    }
     [...$("pawScale").children].forEach((el, i) => { el.className = i < L.level ? "on" + L.level : ""; });
-    renderAlert(cur); drawTimeline(); renderWindows();
+    renderAlert(tomorrow ? ext : H[0], day, tomorrow ? "завтра" : "сегодня"); drawTimeline(); renderWindows();
   }
-  function renderAlert(cur) {
+  function renderAlert(cur, day, word) {
     const box = $("winterAlert"), re = LG.reagentRisk(cur.air, cur.precip, cur.snow, cur.rh), cold = LG.coldRisk(cur.air, state.profile);
-    const next24 = state.hours.slice(state.nowIdx, state.nowIdx + 24), reagLater = !reagHigh(cur) && next24.some(reagHigh);
+    const reagLater = !reagHigh(cur) && day.some(reagHigh);
     const pick = cold.level === "high" ? { ico: "🥶", title: "Сильный мороз", text: cold.text, level: "high" }
       : re.level !== "low" ? { ico: "❄️", title: "Зимний режим: реагенты", text: re.text, level: re.level === "high" ? "high" : "mid" }
-      : reagLater ? { ico: "❄️", title: "Зимний режим: реагенты возможны сегодня", text: "Ожидается снег при температуре около нуля — дороги, скорее всего, обработают. После прогулки вымойте лапы или наденьте ботинки.", level: "mid" }
-      : cur.air < 5 ? { ico: "❄️", title: "Зимний режим", text: "Холодно, но условий для обработки дорог реагентами сегодня нет.", level: "low" } : null;
+      : reagLater ? { ico: "❄️", title: "Зимний режим: реагенты возможны " + word, text: "Ожидается снег при температуре около нуля — дороги, скорее всего, обработают. После прогулки вымойте лапы или наденьте ботинки.", level: "mid" }
+      : cur.air < 5 ? { ico: "❄️", title: "Зимний режим", text: "Холодно, но условий для обработки дорог реагентами " + word + " нет.", level: "low" } : null;
     box.hidden = !pick;
     if (pick) { $("alertIco").textContent = pick.ico; $("alertTitle").textContent = pick.title; $("alertText").textContent = pick.text; box.className = "alert " + pick.level; }
   }
@@ -96,7 +129,7 @@
     if (c.width !== Math.round(w * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(w * r * dpr); }
     const x = c.getContext("2d"); x.setTransform(c.width / w, 0, 0, c.width / w, 0, 0); return [x, w, w * r]; }
   function drawTimeline() {
-    const c = $("timeline"), [x, W, Hh] = setupCanvas(c), H = state.hours.slice(state.nowIdx, state.nowIdx + 24), shift = LG.profileShift(state.profile);
+    const c = $("timeline"), [x, W, Hh] = setupCanvas(c), H = state.hours.slice(viewStart(), viewStart() + 24), shift = LG.profileShift(state.profile);
     const padL = 42, padR = 12, padT = 34, padB = 46, lo = Math.min(...H.map((h) => h.air), ...H.map((h) => h.asph)), hi0 = Math.max(...H.map((h) => h.asph));
     const hi = hi0 >= 25 ? Math.max(hi0 + 6, 56) : hi0 + 16, yMin = Math.max(-40, lo - 10), yMax = hi;
     const y = (v) => padT + (yMax - v) / (yMax - yMin) * (Hh - padT - padB), slot = (W - padL - padR) / H.length, bw = Math.max(10, slot - 6);
@@ -120,7 +153,7 @@
       if (reagHigh(h)) { x.fillStyle = COLORS.cream; x.strokeStyle = COLORS.cool; x.lineWidth = 2; x.beginPath(); x.arc(cx, Math.max(padT, y(h.asph) - 10), 6, 0, Math.PI * 2); x.fill(); x.stroke(); x.lineWidth = 1; }
       x.fillStyle = "rgba(255,246,234," + (state.hover === i ? "1" : ".6") + ")"; x.textAlign = "center"; x.textBaseline = "top";
       if (i % 2 === 0 || state.hover === i) x.fillText(h.time.slice(11, 13), cx, Hh - padB + 8);
-      if (i === 0) { x.fillStyle = COLORS.cream; x.font = "700 11px Onest"; x.fillText("сейчас", cx, Hh - padB + 22); x.font = "600 11px Onest, Helvetica"; }
+      if (i === 0 && !isTomorrow()) { x.fillStyle = COLORS.cream; x.font = "700 11px Onest"; x.fillText("сейчас", cx, Hh - padB + 22); x.font = "600 11px Onest, Helvetica"; }
     });
     // температура воздуха пунктиром
     x.strokeStyle = "rgba(255,246,234,.85)"; x.setLineDash([3, 4]); x.lineWidth = 1.6; x.beginPath();
@@ -137,15 +170,16 @@
 
   /* ---------- окна для прогулки ---------- */
   function runs() {
-    const H = state.hours.slice(state.nowIdx, state.nowIdx + 24), shift = LG.profileShift(state.profile), out = [];
+    const H = state.hours.slice(viewStart(), viewStart() + 24), shift = LG.profileShift(state.profile), out = [];
     H.forEach((h, i) => { const safe = LG.levelOf(h.asph, shift).level <= 2, last = out[out.length - 1];
       if (last && last.safe === safe) { last.n++; last.reag = last.reag || reagHigh(h); } else out.push({ safe, i0: i, n: 1, reag: reagHigh(h) }); });
     return out;
   }
   function renderWindows() {
     const wrap = $("windows"); wrap.innerHTML = "";
+    const start0 = viewStart();
     runs().forEach((r) => {
-      const start = state.hours[state.nowIdx + r.i0], end = state.hours[Math.min(state.hours.length - 1, state.nowIdx + r.i0 + r.n)];
+      const start = state.hours[start0 + r.i0], end = state.hours[Math.min(state.hours.length - 1, start0 + r.i0 + r.n)];
       const endLabel = end.time.slice(11, 16) + (end.time.slice(11, 15) === start.time.slice(11, 15) && r.n > 12 ? " завтра" : "");
       const el = document.createElement("div"); el.className = "window" + (r.safe ? "" : " risk") + (r.reag ? " reag" : "");
       el.innerHTML = "<b>" + start.time.slice(11, 16) + "–" + endLabel + "</b><span>" +
@@ -188,7 +222,7 @@
   /* ---------- профиль собаки ---------- */
   function initProfile() {
     $("dogName").value = state.profile.name || "";
-    document.querySelectorAll(".seg").forEach((seg) => {
+    document.querySelectorAll(".seg[data-key]").forEach((seg) => {   // только сегменты профиля собаки: переключатель дней тоже .seg, но без data-key
       [...seg.children].forEach((b) => { b.classList.toggle("on", b.dataset.v === state.profile[seg.dataset.key]);
         b.addEventListener("click", () => { [...seg.children].forEach((x) => x.classList.remove("on")); b.classList.add("on"); state.profile[seg.dataset.key] = b.dataset.v; save("lg_profile", state.profile); renderProfile(); render(); }); });
     });
@@ -292,6 +326,7 @@
   function init() {
     $("city").addEventListener("change", (e) => { const [lat, lon] = e.target.value.split(",").map(Number); state.lat = lat; state.lon = lon; state.place = CITIES[e.target.value]; state.userPos = null; renderGrounds(); loadForecast(); });
     $("geo").addEventListener("click", locate);
+    document.querySelectorAll("#daySwitch button").forEach((b) => b.addEventListener("click", () => setDay(b.dataset.day)));
     document.querySelectorAll(".demo-btn").forEach((b) => b.addEventListener("click", () => (b.dataset.demo ? loadDemo(b.dataset.demo) : loadForecast()).catch(() => { $("modeBadge").hidden = false; $("modeBadge").textContent = "не удалось загрузить пример"; })));
     const tl = $("timeline"), slotAt = (ev) => { const r = tl.getBoundingClientRect(); return Math.floor((ev.clientX - r.left - 42) / ((r.width - 54) / 24)); };
     tl.addEventListener("mousemove", (ev) => { const i = slotAt(ev); if (i !== state.hover) { state.hover = i >= 0 && i < 24 ? i : -1; drawTimeline(); } });
@@ -300,8 +335,9 @@
     initProfile(); initTest(); renderReminders(); initClimate();
     if (document.fonts) document.fonts.ready.then(() => { if (state.hours.length) drawTimeline(); initClimate(); });  // шрифты бренда подгружаются позже первого кадра
     if (window.L) initMap(); else setTimeout(initMap, 500);
-    const want = new URLSearchParams(location.search).get("demo");
-    if (want && DEMOS[want]) loadDemo(want).catch(() => loadForecast()); else loadForecast();
+    const params = new URLSearchParams(location.search), want = params.get("demo");
+    const boot = want && DEMOS[want] ? loadDemo(want).catch(() => loadForecast()) : loadForecast();
+    if (params.get("day") === "tomorrow") boot.then(() => setDay("tomorrow")).catch(() => {});  // ссылка на прогноз завтрашнего дня
   }
   window.LG_APP = { initMap, loadForecast, state };
   init();

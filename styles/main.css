@@ -66,6 +66,10 @@ main { max-width: 1120px; margin: 0 auto; padding: 24px 20px 60px; display: grid
 .step b { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--caution); color: var(--asphalt); display: grid; place-items: center; font-family: "Unbounded"; font-size: 14px; }
 .window.reag { border-color: rgba(47,128,237,.7); }
 canvas { width: 100%; height: auto; display: block; }
+/* переключатель «сегодня / завтра» над графиком */
+.tl-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-bottom: 8px; }
+.tl-head .seg button { padding: 6px 12px; font-size: 13px; }
+.tl-note { font-size: 13px; opacity: .75; }
 .windows { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
 .window { display: flex; align-items: center; gap: 10px; background: var(--asphalt); border-radius: 18px; padding: 10px 12px 10px 14px; border: 1px solid rgba(39,194,129,.5); }
 .window.risk { border-color: rgba(255,77,77,.55); }

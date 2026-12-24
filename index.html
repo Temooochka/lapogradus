@@ -34,13 +34,13 @@
 <main>
   <section class="card hero" id="index">
     <div>
-      <div class="kicker">Сейчас под лапами · <span id="place">Москва</span><span class="badge" id="modeBadge" hidden>демо-режим</span></div>
+      <div class="kicker"><span id="kickerText">Сейчас под лапами</span> · <span id="place">Москва</span><span class="badge" id="modeBadge" hidden>демо-режим</span></div>
       <div class="big" id="bigTemp"><span id="bigValue">—</span><span class="deg">°</span></div>
       <div class="chip" id="levelChip">Загружаем прогноз…</div>
       <p class="advice" id="advice">Секунду: считаем температуру покрытия по вашей собаке.</p>
       <div class="facts">
-        <div>Воздух<b id="airNow">—</b></div>
-        <div>Ветер<b id="windNow">—</b></div>
+        <div><span id="airLabel">Воздух</span><b id="airNow">—</b></div>
+        <div><span id="windLabel">Ветер</span><b id="windNow">—</b></div>
         <div><span id="peakLabel">Пик сегодня</span><b id="peakNow">—</b></div>
         <div>Профиль<b id="shiftNow">базовый</b></div>
       </div>
@@ -53,6 +53,13 @@
       </div>
     </div>
     <div>
+      <div class="tl-head">
+        <div class="seg day" id="daySwitch" role="group" aria-label="Какой день показать">
+          <button type="button" class="on" data-day="today">Сегодня</button>
+          <button type="button" data-day="tomorrow">Завтра</button>
+        </div>
+        <span class="tl-note" id="tlNote">ближайшие 24 часа</span>
+      </div>
       <canvas id="timeline" width="760" height="340" aria-label="Прогноз температуры под лапами на 24 часа"></canvas>
       <div class="windows" id="windows"></div>
     </div>
