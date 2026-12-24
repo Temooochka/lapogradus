@@ -25,7 +25,7 @@
 ```bash
 python scripts/make_static_fonts.py .      # статические начертания Unbounded и Onest для офисных файлов
 python presentation/make_assets.py .
-cd presentation && node build_deck.js      # SITE_URL=https://… — подставить адрес сайта на слайде 7
+cd presentation && SITE_URL=https://temooochka.github.io/lapogradus node build_deck.js      # SITE_URL — адрес прототипа на слайде 7 и в заметках докладчика
 ```
 
 Шрифты: Unbounded Black / Medium (заголовки), Onest (текст) — SIL OFL 1.1. Если их нет на компьютере, PowerPoint подставит

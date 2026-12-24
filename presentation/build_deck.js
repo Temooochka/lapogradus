@@ -9,6 +9,7 @@ const ROOT = path.resolve(__dirname, "..");
 const A = (f) => path.join(ROOT, "presentation", "assets", f);
 const OUT = process.argv[2] || path.join(ROOT, "presentation", "lapogradus_investor_deck.pptx");
 const SITE = (process.env.SITE_URL || "SITE_URL").replace(/^https?:\/\//, "").replace(/\/$/, "");
+const hasSite = SITE !== "SITE_URL";
 
 const BG = "141A26", SURFACE = "2A3140", SURFACE2 = "1B2233", TEXT = "FFF6EA", MUTED = "AEB5C2", LINE = "3A4152";
 const ACCENT = "FFB020", COOL = "2F80ED", COMFORT = "27C281", DANGER = "FF4D4D";
@@ -61,7 +62,8 @@ const slide = (bg, n, notes) => {
   s.addImage({ path: A("logo_mark.png"), x: X(110), y: X(1000), w: X(40), h: X(40) });
   text(s, "ЛапоГрадус", 168, 1004, 300, 36, { font: MED, size: 24 });
   text(s, `0${n} / 07`, 1490, 1004, 220, 36, { size: 24, color: MUTED, align: "right", font: BODY_MED });
-  s.addNotes(notes);
+  // адрес прототипа дублируется в заметках докладчика (когда он задан), чтобы ссылку можно было прочитать и из заметок
+  s.addNotes(hasSite ? notes + " Адрес прототипа: " + SITE + "." : notes);
   return s;
 };
 
@@ -236,7 +238,8 @@ const slide = (bg, n, notes) => {
   text(s, "Калибровка — 0,4 млн ₽\nРазработка PWA — 0,7 млн ₽\nПродвижение — 0,3 млн ₽\nРезерв — 0,1 млн ₽", 1246, 544, 420, 180, { size: 26, lh: 1.15 });
   row(s, "Через год:", "25 тыс. активных в месяц в Москве · 5 B2B-клиентов · ошибка модели меньше 3 °C", 1246, 736, 420, 140, { size: 25 });
   text(s, "Проверь градус перед прогулкой", 110, 912, 1100, 70, { font: BLACK, size: 44, lh: 1.0 });
-  pill(s, SITE, 1250, 908, 450, 56, TEXT, BG, { size: 30, font: BLACK });
+  // адрес на GitHub Pages длиннее бывшей заглушки — плашка шире, кегль меньше, чтобы строка не переносилась
+  pill(s, SITE, 1160, 908, 540, 56, TEXT, BG, { size: 20, font: BLACK });
 }
 
 pres.writeFile({ fileName: OUT }).then((f) => console.log("saved", f));
